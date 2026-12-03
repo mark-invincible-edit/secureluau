@@ -1,0 +1,65 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Script API</title>
+  <style>
+    body {
+      background: #101014;
+      color: white;
+      font-family: Arial, sans-serif;
+      display: grid;
+      place-items: center;
+      min-height: 100vh;
+      margin: 0;
+    }
+
+    main {
+      background: #1b1b23;
+      border: 1px solid #30303c;
+      padding: 30px;
+      border-radius: 14px;
+      width: min(360px, 80%);
+    }
+
+    #status {
+      color: #aaa;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h2>Script API</h2>
+    <p id="status">Connecting...</p>
+    <p id="version"></p>
+  </main>
+
+  <script>
+    const API = "YOUR_WORKER_URL";
+
+    async function checkStatus() {
+      const status = document.getElementById("status");
+
+      try {
+        const response = await fetch(API + "/api/status");
+        if (!response.ok) throw new Error("API unavailable");
+
+        const data = await response.json();
+
+        status.textContent = data.online
+          ? "Service online"
+          : "Service offline";
+
+        document.getElementById("version").textContent =
+          "Version: " + data.version;
+      } catch {
+        status.textContent = "Unable to connect";
+      }
+    }
+
+    checkStatus();
+  </script>
+</body>
+</html>
